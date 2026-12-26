@@ -64,6 +64,7 @@ dialog input,dialog textarea{width:100%;margin:6px 0}
 <label>Your message<textarea id="msg" rows="4" maxlength="160" required></textarea></label>
 <label>From<input id="from" maxlength="30" required></label>
 <div class="sw" id="sw"></div>
+<p><small>The site admin can also see names and notes.</small></p>
 <div class="bar"><button class="main" value="ok">Pin note</button><button value="no" formnovalidate>Cancel</button></div>
 </form></dialog>
 
@@ -102,7 +103,7 @@ function render(){
  controls();
  $('wall').textContent='';
  const date=new Date(board.date+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
- say(friendId?'Write something for your loved ones. Your name is revealed to the board owner, and the site admin can see it too. Remember your code. You can make your own board too.':board.open?board.name+', your notes are open.':'Notes for '+board.name+' open on '+date+'.');
+ say(friendId?'Write something for your loved ones. Your name is revealed to the board owner only . Remember your code. You can also make your own board too.':board.open?board.name+', your notes are open.':'Notes for '+board.name+' open on '+date+'.');
  if(!board.notes.length)return empty(friendId?'Tap “Pin a note” to begin.':'Share your board to collect notes.');
  board.notes.forEach((n,i)=>{
   const d=document.createElement('div');
